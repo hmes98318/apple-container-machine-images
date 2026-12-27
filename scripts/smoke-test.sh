@@ -81,8 +81,13 @@ guest '
 ' || fail "locales, charsets or time zone data are missing"
 
 echo "==> Checking passwordless sudo for a macOS-like user"
+# Ubuntu hosts, such as GitHub's runners, confine unix_chkpwd with AppArmor so
+# that it cannot read a mode 000 /etc/shadow, and sudo then fails on Rocky Linux.
+# Let the owner read it in this throwaway container. A container machine runs in
+# its own VM without that profile.
 # shellcheck disable=SC2016 # Expanded inside the guest.
 guest '
+    chmod u+r /etc/shadow
     getent group 20 >/dev/null || echo "smoke:x:20:" >>/etc/group
     echo "smoke:x:501:20::/home/smoke:/bin/bash" >>/etc/passwd
     echo "smoke:!:$(($(date +%s) / 86400)):0:99999:7:::" >>/etc/shadow
