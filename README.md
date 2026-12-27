@@ -1,9 +1,7 @@
 # apple-container-machine-images
 
-Dockerfiles for building development environments for
+Linux development environment images for
 [Apple container machine](https://github.com/apple/container/blob/main/docs/container-machine.md).
-
-This is a community project and is not affiliated with Apple.
 
 ## Images
 
